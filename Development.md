@@ -95,6 +95,20 @@ cd kni-installer
 git remote add -f upstream git@github.com:openshift/installer.git
 ```
 
+### Extract openshift-install from a recent release payload
+
+First create a `pull-secret.json` file, this can be created by copying PULL_SECRET from your dev-scripts `config_$USER.sh` file.
+
+Next identify a recent release (such as a nightly e.g https://openshift-release.svc.ci.openshift.org/) to rebase to, and extract the openshift-install binary e.g:
+
+```console
+export RELEASE_PAYLOAD=4.2.0-0.nightly-2019-07-12-041904
+mkdir tmp
+cd tmp
+oc adm release extract --tools registry.svc.ci.openshift.org/ocp/release:${RELEASE_PAYLOAD} -a <location of pull-secret.json>
+tar -xvzf openshift-install-linux-${RELEASE_PAYLOAD}.tar.gz
+```
+
 ### Identify the openshift release commit
 
 From the release payload, identify the commit that openshift/installer
